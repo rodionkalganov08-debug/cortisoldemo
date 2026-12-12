@@ -1,0 +1,3909 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>CORTISOL JEANS — сырой деним</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       TOKENS
+       ============================================================ */
+    :root {
+      --bg: #050507;
+      --surface: #111114;
+      --surface-2: #0e0e12;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.2);
+      --text: #ffffff;
+      --muted: #8e8e93;
+      --faint: #55555a;
+      --accent: #a5c0ff;
+      --danger: #ff6b6b;
+      --success: #6bffb0;
+      --radius-card: 18px;
+      --radius-modal: 24px;
+      --radius-pill: 999px;
+      --font-ui: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-display: 'Unbounded', 'Rubik', sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ============================================================
+       RESET
+       ============================================================ */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ============================================================
+       UTILITIES
+       ============================================================ */
+    .display {
+      font-family: var(--font-display);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(14px, 4vw, 48px);
+    }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    .header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px clamp(14px, 4vw, 48px);
+      transition: background 0.3s ease;
+    }
+
+    .header.is-scrolled {
+      background: rgba(5, 5, 7, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-decoration: none;
+      text-transform: lowercase;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 2.2vw, 28px);
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      z-index: 110;
+    }
+
+    .burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn--primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn--primary:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
+    }
+
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.04);
+    }
+
+    .btn--sm {
+      padding: 8px 14px;
+      font-size: 12px;
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100vh;
+      min-height: 560px;
+      overflow: hidden;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 clamp(16px, 4vw, 48px);
+      pointer-events: none;
+    }
+
+    .hero__title {
+      font-size: clamp(36px, 10.5vw, 110px);
+      margin-bottom: clamp(18px, 3vw, 30px);
+      text-transform: lowercase;
+    }
+
+    .hero__subtitle {
+      max-width: 560px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(12px, 1.6vw, 16px);
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .hero__subtitle span {
+      display: block;
+    }
+
+    /* ============================================================
+       SCROLL BUTTON
+       ============================================================ */
+    .scroll-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(54px, 7vw, 70px);
+      height: clamp(54px, 7vw, 70px);
+      margin: clamp(36px, 6vw, 60px) auto 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .scroll-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.22), 0 0 60px rgba(165, 192, 255, 0.12);
+    }
+
+    .scroll-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* анимация только на внутреннем элементе, через margin — без конфликтов с transform/translate */
+    .scroll-btn__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      animation: scrollBtnFloat 3s ease-in-out infinite;
+    }
+
+    .scroll-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--text);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: margin 0.3s ease;
+    }
+
+    .scroll-btn:hover svg {
+      margin-top: 2px;
+    }
+
+    @keyframes scrollBtnFloat {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: 6px; }
+    }
+
+    /* ============================================================
+       SECTIONS
+       ============================================================ */
+    .section {
+      position: relative;
+      z-index: 2;
+    }
+
+    .section__title {
+      font-size: clamp(32px, 8vw, 92px);
+      text-align: center;
+      text-transform: lowercase;
+      margin-bottom: clamp(32px, 6vw, 64px);
+    }
+
+    /* ============================================================
+       COLLECTIONS
+       ============================================================ */
+    .collections {
+      padding: clamp(60px, 10vw, 140px) 0;
+      background: var(--bg);
+    }
+
+    .collections__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(14px, 2vw, 24px);
+    }
+
+    .coll-card {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(20px, 3vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .coll-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-4px);
+    }
+
+    .coll-card__fan {
+      position: relative;
+      height: clamp(120px, 16vw, 180px);
+      margin-bottom: clamp(18px, 2.5vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 800px;
+    }
+
+    .fan-card {
+      position: absolute;
+      width: clamp(60px, 8vw, 88px);
+      height: clamp(80px, 11vw, 118px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      transform-origin: center bottom;
+      transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease;
+    }
+
+    .fan-card:nth-child(1) {
+      transform: translateX(-38%) rotate(-12deg) translateZ(-20px);
+      background: linear-gradient(145deg, #1e1e2a, #0c0c11);
+    }
+
+    .fan-card:nth-child(2) {
+      transform: translateX(0) rotate(0) translateZ(0);
+      background: linear-gradient(145deg, #22222e, #0e0e14);
+      z-index: 2;
+    }
+
+    .fan-card:nth-child(3) {
+      transform: translateX(38%) rotate(12deg) translateZ(-20px);
+      background: linear-gradient(145deg, #1e1e2a, #0c0c11);
+    }
+
+    .coll-card:hover .fan-card:nth-child(1) {
+      transform: translateX(-58%) rotate(-18deg) translateZ(-10px) translateY(-8px);
+    }
+
+    .coll-card:hover .fan-card:nth-child(2) {
+      transform: translateY(-14px) rotate(0) translateZ(10px) scale(1.05);
+      z-index: 3;
+    }
+
+    .coll-card:hover .fan-card:nth-child(3) {
+      transform: translateX(58%) rotate(18deg) translateZ(-10px) translateY(-8px);
+    }
+
+    .coll-card__meta {
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .coll-card__name {
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2.6vw, 28px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .coll-card__desc {
+      margin-top: auto;
+      font-size: clamp(12px, 1.4vw, 14px);
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       CATALOG
+       ============================================================ */
+    .catalog {
+      padding: clamp(60px, 10vw, 140px) 0;
+      background: var(--bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .catalog__head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(24px, 3vw, 36px);
+      flex-wrap: wrap;
+    }
+
+    .catalog__title {
+      font-size: clamp(36px, 9vw, 100px);
+      line-height: 0.9;
+      text-transform: lowercase;
+    }
+
+    .catalog__hint {
+      max-width: 420px;
+      margin-left: auto;
+      font-size: clamp(12px, 1.4vw, 14px);
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: clamp(20px, 3vw, 32px);
+      padding-bottom: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .controls::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 9px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .chip.is-active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .controls__divider {
+      flex: 0 0 1px;
+      width: 1px;
+      height: 22px;
+      margin: 0 4px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .segmented {
+      flex: 0 0 auto;
+      display: flex;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .segmented button {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .segmented button.is-active {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .toggle {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      user-select: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .toggle input {
+      display: none;
+    }
+
+    .toggle__dot {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      position: relative;
+      transition: 0.2s;
+    }
+
+    .toggle input:checked + .toggle__dot {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .toggle input:checked + .toggle__dot::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--bg);
+    }
+
+    /* grid */
+    .catalog__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(12px, 1.8vw, 22px);
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .product-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-3px);
+    }
+
+    .product-card__photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #0b0b0f;
+    }
+
+    .product-card__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.35s ease, transform 0.5s ease;
+    }
+
+    .product-card:hover .product-card__photo img {
+      transform: scale(1.04);
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge--preorder {
+      background: #2b59ff;
+      color: #fff;
+    }
+
+    .badge--soldout {
+      background: rgba(5, 5, 7, 0.8);
+      color: #c7c7cc;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .badge--free {
+      background: #fff;
+      color: var(--bg);
+    }
+
+    .product-card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 12px 13px 14px;
+    }
+
+    .product-card__name {
+      margin-bottom: 4px;
+      font-family: var(--font-display);
+      font-size: clamp(12px, 1.4vw, 15px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-transform: lowercase;
+    }
+
+    .product-card__sku {
+      margin-bottom: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--faint);
+    }
+
+    .product-card__price {
+      margin-bottom: 6px;
+      font-family: var(--font-display);
+      font-size: clamp(14px, 1.6vw, 17px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .product-card__sizes {
+      flex: 1;
+      margin-bottom: 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .product-card__cta {
+      width: 100%;
+      padding: 10px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .product-card__cta:hover {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .product-card__cta--soldout {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+    }
+
+    .product-card__cta--soldout:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .catalog__empty {
+      grid-column: 1 / -1;
+      padding: 60px 20px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       HOW IT WORKS
+       ============================================================ */
+    .how {
+      padding: clamp(60px, 10vw, 140px) 0;
+      background: var(--bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .how__title {
+      text-align: center;
+      font-size: clamp(32px, 8vw, 92px);
+      text-transform: lowercase;
+      margin-bottom: clamp(36px, 6vw, 64px);
+    }
+
+    .how__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(20px, 3vw, 40px);
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step__num {
+      margin-bottom: clamp(12px, 2vw, 22px);
+      font-family: var(--font-display);
+      font-size: clamp(44px, 7vw, 88px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      color: rgba(255, 255, 255, 0.18);
+      transition: color 0.3s ease;
+    }
+
+    .step:hover .step__num {
+      color: rgba(165, 192, 255, 0.6);
+    }
+
+    .step__name {
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: clamp(15px, 1.8vw, 22px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      text-transform: lowercase;
+    }
+
+    .step__text {
+      flex: 1;
+      margin-bottom: 14px;
+      font-size: clamp(12px, 1.3vw, 14px);
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .step__badge {
+      align-self: flex-start;
+      padding: 6px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-pill);
+      background: rgba(165, 192, 255, 0.06);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       CTA + FOOTER
+       ============================================================ */
+    .cta {
+      padding: clamp(70px, 12vw, 150px) 0 clamp(40px, 6vw, 60px);
+      text-align: center;
+      background: var(--bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cta__title {
+      margin-bottom: clamp(18px, 3vw, 30px);
+      font-size: clamp(34px, 9vw, 104px);
+      line-height: 0.92;
+      text-transform: lowercase;
+    }
+
+    .cta__subtitle {
+      max-width: 620px;
+      margin: 0 auto clamp(28px, 5vw, 44px);
+      font-size: clamp(12px, 1.5vw, 15px);
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .cta__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: clamp(44px, 8vw, 76px);
+    }
+
+    .cta__actions .btn {
+      padding: 14px 26px;
+      font-size: clamp(13px, 1.4vw, 15px);
+    }
+
+    .footer {
+      padding: clamp(22px, 4vw, 40px) 0 clamp(28px, 5vw, 44px);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer__text {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px;
+      text-align: center;
+      font-size: clamp(10px, 1.2vw, 12px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.6;
+      color: var(--faint);
+    }
+
+    /* ============================================================
+       MODAL SHELL
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 5, 7, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-modal);
+      background: var(--surface-2);
+      overflow-y: auto;
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.35s var(--ease-out);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+    }
+
+    .modal--wide {
+      max-width: 760px;
+    }
+
+    .modal::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .modal::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 3px;
+    }
+
+    .modal-overlay.is-open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal__close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 17px;
+      line-height: 1;
+      transition: all 0.25s ease;
+    }
+
+    .modal__close:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: rotate(90deg);
+    }
+
+    /* ============================================================
+       PRODUCT MODAL
+       ============================================================ */
+    .pm__tag {
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .pm__title {
+      padding-right: 28px;
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-transform: lowercase;
+    }
+
+    .pm__price {
+      margin-bottom: 16px;
+      font-family: var(--font-display);
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .pm__desc {
+      margin-bottom: 20px;
+      font-size: clamp(13px, 1.5vw, 14px);
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .pm__sizes-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .pm__size-link {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .pm__size-link:hover {
+      color: var(--text);
+    }
+
+    .pm__sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .size-btn {
+      min-width: 46px;
+      padding: 10px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      transition: all 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .size-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .size-btn.is-selected {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .size-btn:disabled {
+      opacity: 0.3;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .pm__add {
+      width: 100%;
+      padding: 15px;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .pm__add:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .pm__restock {
+      padding: 8px 0;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* gallery */
+    .gallery {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #0b0b0f;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .gallery__slider {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.35s var(--ease-out);
+      will-change: transform;
+    }
+
+    .gallery__slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gallery__slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    .gallery__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      background: rgba(5, 5, 7, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      padding-bottom: 2px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gallery__nav:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .gallery__nav--prev { left: 10px; }
+    .gallery__nav--next { right: 10px; }
+
+    .gallery__nav[hidden] { display: none; }
+
+    .gallery__counter {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 3;
+      padding: 4px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-pill);
+      background: rgba(5, 5, 7, 0.6);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .gallery__counter[hidden] { display: none; }
+
+    .gallery__dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      min-height: 10px;
+      margin-bottom: 10px;
+    }
+
+    .gallery__dots[hidden] { display: none; }
+
+    .gallery__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      transition: background 0.2s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gallery__dot:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .gallery__dot.is-active {
+      background: var(--text);
+      transform: scale(1.25);
+    }
+
+    .gallery__thumbs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .gallery__thumbs::-webkit-scrollbar { display: none; }
+    .gallery__thumbs[hidden] { display: none; }
+
+    .gallery__thumb {
+      flex: 0 0 auto;
+      width: 56px;
+      height: 72px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      background: #0b0b0f;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gallery__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .gallery__thumb:hover {
+      transform: translateY(-2px);
+    }
+
+    .gallery__thumb.is-active {
+      border-color: var(--text);
+    }
+
+    /* ============================================================
+       CART MODAL
+       ============================================================ */
+    .cart__items {
+      max-height: 38vh;
+      margin-bottom: 20px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+    }
+
+    .cart__items::-webkit-scrollbar { width: 6px; }
+    .cart__items::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 3px;
+    }
+
+    .cart__empty {
+      padding: 30px 0;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .cart__item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart__item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart__item-name {
+      margin-bottom: 3px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-transform: lowercase;
+    }
+
+    .cart__item-meta {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .cart__item-qty {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .qty-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      font-size: 14px;
+      line-height: 1;
+      transition: background 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .qty-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .cart__item-count {
+      min-width: 18px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .cart__item-price {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .cart__item-remove {
+      padding: 5px;
+      font-size: 15px;
+      line-height: 1;
+      color: var(--muted);
+      transition: color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cart__item-remove:hover {
+      color: var(--danger);
+    }
+
+    .cart__summary {
+      padding-top: 14px;
+      margin-bottom: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cart__line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .cart__line--total {
+      padding-top: 12px;
+      margin-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cart__line--total span:last-child {
+      font-family: var(--font-display);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .cart__promo {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cart__promo input {
+      flex: 1;
+    }
+
+    .cart__promo-btn {
+      padding: 0 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cart__promo-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .cart__promo-msg {
+      min-height: 15px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .cart__promo-msg.is-ok { color: var(--success); }
+    .cart__promo-msg.is-error { color: var(--danger); }
+
+    .cart__form {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .input::placeholder {
+      color: var(--faint);
+    }
+
+    .input:focus {
+      border-color: rgba(165, 192, 255, 0.6);
+    }
+
+    .cart__checkout {
+      width: 100%;
+      padding: 15px;
+      font-size: 14px;
+    }
+
+    .cart__checkout:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .cart__success {
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .cart__success-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 18px;
+      border: 1px solid rgba(107, 255, 176, 0.4);
+      border-radius: 50%;
+      background: rgba(107, 255, 176, 0.12);
+    }
+
+    .cart__success-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--success);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cart__success h3 {
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+    }
+
+    .cart__success p {
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       SIZE GUIDE
+       ============================================================ */
+    .sg-note {
+      margin-bottom: 20px;
+      padding: 13px 16px;
+      border: 1px solid rgba(165, 192, 255, 0.2);
+      border-radius: 14px;
+      background: rgba(165, 192, 255, 0.07);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: #b9c9e8;
+    }
+
+       
+    
+    .sg-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+      padding-bottom: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .sg-tabs::-webkit-scrollbar { display: none; }
+
+    .sg-tab {
+      flex: 0 0 auto;
+      padding: 9px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sg-tab:hover { color: var(--text); }
+
+    .sg-tab.is-active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .sg-table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+    }
+
+    .sg-table-wrap::-webkit-scrollbar { height: 6px; }
+    .sg-table-wrap::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 3px;
+    }
+
+    .sg-table {
+      width: 100%;
+      min-width: 460px;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .sg-table th,
+    .sg-table td {
+      padding: 11px 14px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .sg-table thead th {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .sg-table tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .sg-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .sg-table tbody tr:nth-child(odd) {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .sg-table tbody td {
+      font-weight: 500;
+      color: #c7c7cc;
+    }
+
+    .sg-table tbody td:first-child {
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .sg-hint {
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+   SIZE CALCULATOR
+   ============================================================ */
+.size-calc {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: #111114;
+}
+
+.size-calc__title {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
+
+.size-calc__subtitle {
+  margin-bottom: 18px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.size-calc__group {
+  margin-bottom: 14px;
+}
+
+.size-calc__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.size-calc__segmented {
+  display: flex;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.size-calc__segmented button {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.size-calc__segmented button:hover {
+  color: var(--text);
+}
+
+.size-calc__segmented button.is-active {
+  background: #2b59ff;
+  color: #fff;
+}
+
+.size-calc__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.size-calc__field {
+  display: flex;
+  flex-direction: column;
+}
+
+.size-calc__field .size-calc__label {
+  margin-bottom: 6px;
+}
+
+.size-calc__field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.25s ease;
+  -moz-appearance: textfield;
+}
+
+.size-calc__field input::-webkit-outer-spin-button,
+.size-calc__field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.size-calc__field input::placeholder {
+  color: var(--faint);
+  font-weight: 500;
+}
+
+.size-calc__field input:focus {
+  border-color: #2b59ff;
+}
+
+.size-calc__submit {
+  width: 100%;
+  padding: 13px;
+  font-size: 13.5px;
+}
+
+.size-calc__result {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid rgba(43, 89, 255, 0.4);
+  border-radius: 14px;
+  background: rgba(43, 89, 255, 0.08);
+  text-align: center;
+}
+
+.size-calc__result-label {
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.size-calc__result-value {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #fff;
+}
+
+.size-calc__result-note {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.size-calc__result-note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.size-calc__result-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #2b59ff;
+}
+
+.size-calc__error {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 107, 107, 0.35);
+  border-radius: 12px;
+  background: rgba(255, 107, 107, 0.08);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--danger);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .size-calc__segmented button {
+    font-size: 10.5px;
+    padding: 7px 6px;
+  }
+  .size-calc__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      z-index: 300;
+      max-width: calc(100vw - 32px);
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      background: #fff;
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-50%) translateY(80px);
+      transition: transform 0.4s var(--ease-out), opacity 0.4s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1080px) {
+      .catalog__grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      .collections__grid { grid-template-columns: 1fr; gap: 14px; }
+      .coll-card__fan { height: 140px; }
+      .how__grid { grid-template-columns: repeat(2, 1fr); gap: 26px 20px; }
+    }
+
+    @media (max-width: 720px) {
+      .nav { display: none; }
+      .burger { display: flex; }
+
+      .header.is-menu-open .burger span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .header.is-menu-open .burger span:nth-child(2) {
+        opacity: 0;
+      }
+      .header.is-menu-open .burger span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+      .header.is-menu-open .nav {
+        position: absolute;
+        inset: 100% 0 auto 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 22px clamp(14px, 4vw, 48px) 30px;
+        background: rgba(5, 5, 7, 0.97);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .header.is-menu-open .nav a { font-size: 15px; }
+      .header.is-menu-open .nav .btn { width: 100%; }
+
+      .how__grid { grid-template-columns: 1fr; gap: 30px; }
+      .step__num { font-size: 62px; }
+
+      .cta__actions { flex-direction: column; width: 100%; }
+      .cta__actions .btn { width: 100%; max-width: 340px; }
+
+      .catalog__head { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .catalog__hint { max-width: none; margin-left: 0; text-align: left; }
+      .catalog__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+      .product-card__body { padding: 10px 10px 12px; }
+      .product-card__name { font-size: 11.5px; line-height: 1.15; }
+      .product-card__sku { font-size: 9.5px; margin-bottom: 6px; }
+      .product-card__price { font-size: 14px; }
+      .product-card__sizes { font-size: 9.5px; margin-bottom: 10px; }
+      .product-card__cta { font-size: 10.5px; padding: 9px 6px; }
+      .badge { font-size: 8.5px; padding: 4px 8px; top: 8px; left: 8px; }
+
+      .gallery__nav { width: 34px; height: 34px; font-size: 18px; }
+      .gallery__nav--prev { left: 8px; }
+      .gallery__nav--next { right: 8px; }
+      .gallery__thumb { width: 48px; height: 62px; }
+    }
+
+    @media (max-width: 380px) {
+      .hero__title { font-size: 32px; }
+      .product-card__name { font-size: 10.5px; }
+      .product-card__price { font-size: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="header" id="header">
+    <a href="#" class="logo">cortisol jeans</a>
+    <nav class="nav" id="nav">
+      <a href="#collections">дропы</a>
+      <a href="#catalog">каталог</a>
+      <a href="#how">уход и доставка</a>
+      <button class="btn btn--ghost btn--sm" data-action="open-sizes">Размерная сетка ↗</button>
+      <button class="btn btn--primary" data-action="open-cart">Заказать</button>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" id="hero">
+    <canvas id="bg-canvas"></canvas>
+    <div class="hero__content">
+      <h1 class="hero__title display">cortisol jeans</h1>
+      <p class="hero__subtitle">
+        <span>Кортизол должен быть на бирке нашей одежды,</span>
+        <span>но не в твоей крови. Сырой деним 12.5 oz.</span>
+      </p>
+    </div>
+    <button class="scroll-btn" id="scrollBtn" type="button" aria-label="Скролл к каталогу">
+      <span class="scroll-btn__inner">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </span>
+    </button>
+  </section>
+
+  <!-- ============================================================
+       COLLECTIONS
+       ============================================================ -->
+  <section class="collections section" id="collections">
+    <div class="container">
+      <h2 class="section__title display">коллекции</h2>
+      <div class="collections__grid">
+        <article class="coll-card">
+          <div class="coll-card__fan">
+            <div class="fan-card"></div><div class="fan-card"></div><div class="fan-card"></div>
+          </div>
+          <div class="coll-card__meta">сырой деним 12.5 OZ</div>
+          <h3 class="coll-card__name">Верхняя одежда</h3>
+          <p class="coll-card__desc">Джинсовки и рубашки из плотного сырого денима с японской фурнитурой YKK.</p>
+        </article>
+        <article class="coll-card">
+          <div class="coll-card__fan">
+            <div class="fan-card"></div><div class="fan-card"></div><div class="fan-card"></div>
+          </div>
+          <div class="coll-card__meta">фирменный крой</div>
+          <h3 class="coll-card__name">Джинсы и шорты</h3>
+          <p class="coll-card__desc">Морской клёш и широкие шорты из необработанного хлопка, который подстраивается под тебя.</p>
+        </article>
+        <article class="coll-card">
+          <div class="coll-card__fan">
+            <div class="fan-card"></div><div class="fan-card"></div><div class="fan-card"></div>
+          </div>
+          <div class="coll-card__meta">лимитировано</div>
+          <h3 class="coll-card__name">Эксклюзив</h3>
+          <p class="coll-card__desc">Редкие дропы из Нижнего Новгорода. Брендированные пуговицы +1 запасная и жакрон.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CATALOG
+       ============================================================ -->
+  <section class="catalog section" id="catalog">
+    <div class="container">
+      <div class="catalog__head">
+        <h2 class="catalog__title display">каталог</h2>
+        <p class="catalog__hint">Актуальный дроп и архивные позиции. Переключай вид на теле или на полу.</p>
+      </div>
+
+      <div class="controls" id="catControls">
+        <button class="chip is-active" data-category="all">Все</button>
+        <button class="chip" data-category="jeans">Джинсы</button>
+        <button class="chip" data-category="shorts">Шорты</button>
+        <button class="chip" data-category="outerwear">Верхняя одежда</button>
+        <button class="chip" data-category="knitwear">Трикотаж</button>
+        <button class="chip" data-category="shoes">Обувь</button>
+        <button class="chip" data-category="accessories">Аксессуары</button>
+
+        <span class="controls__divider"></span>
+
+        <div class="segmented" id="photoModeToggle">
+          <button class="is-active" data-photo-mode="onBody">На теле</button>
+          <button data-photo-mode="onFloor">На полу</button>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="hideSoldout" />
+          <span class="toggle__dot"></span>
+          Скрыть распроданные
+        </label>
+
+        <button class="chip" data-action="open-sizes" style="border-style: dashed">Размерная сетка ↗</button>
+      </div>
+
+      <div class="catalog__grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW IT WORKS
+       ============================================================ -->
+  <section class="how section" id="how">
+    <div class="container">
+      <h2 class="how__title display">как это работает</h2>
+      <div class="how__grid">
+        <article class="step">
+          <div class="step__num">01</div>
+          <h3 class="step__name">Сырой деним</h3>
+          <p class="step__text">Не стирать 3–6 месяцев после покупки, чтобы ткань запомнила твои движения и дала уникальный фейдинг.</p>
+          <span class="step__badge">12.5 oz хлопок</span>
+        </article>
+        <article class="step">
+          <div class="step__num">02</div>
+          <h3 class="step__name">Уход и стирка</h3>
+          <p class="step__text">Носить в сухую погоду. Стирать только вручную в холодной воде до 30°C без отжима.</p>
+          <span class="step__badge">бережный уход</span>
+        </article>
+        <article class="step">
+          <div class="step__num">03</div>
+          <h3 class="step__name">Сборка заказа</h3>
+          <p class="step__text">Отправка из Нижнего Новгорода в течение 2 рабочих дней в фирменном zip-пакете.</p>
+          <span class="step__badge">отправка 48ч</span>
+        </article>
+        <article class="step">
+          <div class="step__num">04</div>
+          <h3 class="step__name">Доставка СДЭК</h3>
+          <p class="step__text">По России 2–14 дней, в Беларусь и Казахстан 5–14 дней. Трек-номер придёт на почту.</p>
+          <span class="step__badge">РФ и СНГ</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA + FOOTER
+       ============================================================ -->
+  <section class="cta section" id="cta">
+    <div class="container">
+      <h2 class="cta__title display">выбрал свой дроп?</h2>
+      <p class="cta__subtitle">Оформи заказ на сайте или напиши в нашу поддержку — поможем подобрать размер (ориентир модели: рост 187 см, талия 86 см).</p>
+      <div class="cta__actions">
+        <button class="btn btn--primary" data-action="open-cart">
+          Открыть корзину (<span id="cartCountCta">0</span>)
+        </button>
+        <a class="btn btn--ghost" href="https://t.me/cortisoljeans" target="_blank" rel="noopener">Telegram-канал ↗</a>
+        <a class="btn btn--ghost" href="https://t.me/cortisolsupport" target="_blank" rel="noopener">Поддержка @cortisolsupport ↗</a>
+      </div>
+    </div>
+    <footer class="footer">
+      <p class="footer__text">CORTISOL JEANS — Design Concept & Interactive Prototype • 2026</p>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       PRODUCT MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <button class="modal__close" data-action="close-modal" aria-label="Закрыть">✕</button>
+
+      <div class="gallery" id="gallery">
+        <div class="gallery__slider" id="gallerySlider"></div>
+        <button class="gallery__nav gallery__nav--prev" id="galleryPrev" type="button" aria-label="Предыдущее фото">‹</button>
+        <button class="gallery__nav gallery__nav--next" id="galleryNext" type="button" aria-label="Следующее фото">›</button>
+        <div class="gallery__counter" id="galleryCounter">1 / 1</div>
+      </div>
+      <div class="gallery__dots" id="galleryDots"></div>
+      <div class="gallery__thumbs" id="galleryThumbs"></div>
+
+      <div class="pm__tag" id="pmTag">сырой деним</div>
+      <h3 class="pm__title" id="pmTitle"></h3>
+      <div class="pm__price" id="pmPrice"></div>
+      <p class="pm__desc" id="pmDesc"></p>
+
+      <div class="pm__sizes-label">
+        <span>Выбери размер</span>
+        <button class="pm__size-link" data-action="open-sizes">Таблица размеров ↗</button>
+      </div>
+      <div class="pm__sizes" id="pmSizes"></div>
+      <div class="pm__restock" id="pmRestock" hidden></div>
+      <button class="btn btn--primary pm__add" id="pmAdd" disabled>Добавить в корзину</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CART MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <button class="modal__close" data-action="close-modal" aria-label="Закрыть">✕</button>
+
+      <div id="cartContent">
+        <h3 class="pm__title" style="margin-bottom: 18px;">корзина</h3>
+        <div class="cart__items" id="cartItems"></div>
+
+        <div class="cart__summary" id="cartSummary" hidden>
+          <div class="cart__line"><span>Товары</span><span id="cartSubtotal">0 ₽</span></div>
+          <div class="cart__line" id="cartDiscountLine" hidden>
+            <span>Скидка</span><span id="cartDiscount" style="color: var(--success);">0 ₽</span>
+          </div>
+          <div class="cart__line cart__line--total"><span>Итого</span><span id="cartTotal">0 ₽</span></div>
+        </div>
+
+        <div class="cart__empty" id="cartEmpty">Корзина пока пуста. Выбери что-нибудь из каталога.</div>
+
+        <div id="cartFormWrap" hidden>
+          <div class="cart__promo">
+            <input type="text" class="input" id="promoInput" placeholder="Промокод" autocomplete="off" />
+            <button class="cart__promo-btn" id="promoApply">Применить</button>
+          </div>
+          <div class="cart__promo-msg" id="promoMsg"></div>
+
+          <div class="cart__form">
+            <input type="email" class="input" id="emailInput" placeholder="Email" autocomplete="email" />
+            <input type="tel" class="input" id="phoneInput" placeholder="Телефон" autocomplete="tel" />
+            <input type="text" class="input" id="tgInput" placeholder="Telegram (@username)" autocomplete="off" />
+          </div>
+
+          <button class="btn btn--primary cart__checkout" id="checkoutBtn">Оформить заказ</button>
+        </div>
+      </div>
+
+      <div class="cart__success" id="cartSuccess" hidden>
+        <div class="cart__success-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <h3>Заказ оформлен</h3>
+        <p>Демо-режим: так для покупателя выглядит финальный экран. При запуске сюда подключается оплата и расчёт доставки СДЭК.</p>
+        <button class="btn btn--primary" data-action="close-modal" style="width: 100%; padding: 13px;">Вернуться к покупкам</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SIZE GUIDE MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="sizeModal">
+    <div class="modal modal--wide">
+      <button class="modal__close" data-action="close-modal" aria-label="Закрыть">✕</button>
+      <h3 class="pm__title" style="margin-bottom: 14px;">размерная сетка</h3>
+
+      <div class="sg-note">
+        Параметры модели на фото: рост 187 см, обхват талии 86 см (носит размер L / XL).
+        Сырой деним 12.5 oz после первой стирки может дать естественную усадку 1–2 см по длине.
+      </div>
+
+<!-- SIZE CALCULATOR -->
+<section class="size-calc" id="sizeCalculator">
+  <h4 class="size-calc__title">Подобрать размер</h4>
+  <p class="size-calc__subtitle">Укажи рост и вес — покажем подходящий размер по сетке CORTISOL.</p>
+
+  <div class="size-calc__group">
+    <div class="size-calc__label">Категория</div>
+    <div class="size-calc__segmented" data-calc="category">
+      <button type="button" class="is-active" data-value="bottom">Джинсы / Шорты</button>
+      <button type="button" data-value="top">Верхняя одежда / Трикотаж</button>
+    </div>
+  </div>
+
+  <div class="size-calc__row">
+    <label class="size-calc__field">
+      <span class="size-calc__label">Ваш рост (см)</span>
+      <input type="number" inputmode="numeric" min="140" max="210" step="1" placeholder="180" data-calc="height" />
+    </label>
+    <label class="size-calc__field">
+      <span class="size-calc__label">Ваш вес (кг)</span>
+      <input type="number" inputmode="numeric" min="40" max="150" step="1" placeholder="75" data-calc="weight" />
+    </label>
+  </div>
+
+  <div class="size-calc__group">
+    <div class="size-calc__label">Посадка</div>
+    <div class="size-calc__segmented" data-calc="fit">
+      <button type="button" class="is-active" data-value="regular">Стандартная</button>
+      <button type="button" data-value="oversize">Оверсайз (+1 размер)</button>
+    </div>
+  </div>
+
+  <button type="button" class="btn btn--primary size-calc__submit" data-calc="submit">
+    Рассчитать размер
+  </button>
+
+  <div class="size-calc__result" data-calc="result" hidden>
+    <div class="size-calc__result-label">Рекомендуемый размер</div>
+    <div class="size-calc__result-value" data-calc="result-value"></div>
+    <div class="size-calc__result-note">
+      Сырой деним 12.5 oz после первой стирки может дать естественную усадку 1–2 см по длине.
+      Если сомневаешься — напиши в <a href="https://t.me/cortisolsupport" target="_blank" rel="noopener">@cortisolsupport</a>.
+    </div>
+    <div class="size-calc__result-hint" data-calc="result-hint"></div>
+  </div>
+
+  <div class="size-calc__error" data-calc="error" hidden></div>
+</section>
+      
+      <div class="sg-tabs" id="sgTabs"></div>
+      <div class="sg-table-wrap" id="sgTable"></div>
+
+      <p class="sg-hint">Все замеры указаны в сантиметрах. Если сомневаешься между двумя размерами — напиши в поддержку @cortisolsupport, поможем подобрать.</p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       CONFIG
+       ============================================================ */
+    const CATEGORIES = {
+      all: 'Все',
+      jeans: 'Джинсы',
+      shorts: 'Шорты',
+      outerwear: 'Верхняя одежда',
+      knitwear: 'Трикотаж',
+      shoes: 'Обувь',
+      accessories: 'Аксессуары'
+    };
+
+    const PHOTO_MODES = {
+      onBody: 0,
+      onFloor: 1
+    };
+
+    const PROMO_CODES = {
+      CORTISOL10: 10
+    };
+
+    /* ============================================================
+       PRODUCTS DATA
+       Поле images: [0] — «на теле», [1] — «на полу», [2+] — доп. ракурсы.
+       ============================================================ */
+    const PRODUCTS = [
+      { id: 1, category: 'jeans', name: 'Индиго Джинсы Буткат Из Сырого Денима', sku: 'SKU0001-3', price: 9590, status: 'preorder', sizes: ['XS','S','M','L','XL','XXL'],
+        images: [
+          'https://static.tildacdn.com/stor3663-6664-4436-a530-333036656531/096ce4860e291c16cb8c383f0f53f728.jpg',
+          'https://static.tildacdn.com/stor3731-3833-4639-b338-313263663030/f43122201ebd7d24fb703c741a86dbd9.jpg'
+        ],
+        description: 'Буткат из сырого индиго-денима 12.5 oz. Необработанный хлопок, японская фурнитура YKK, брендированные пуговицы +1 запасная.' },
+      { id: 2, category: 'jeans', name: 'Коричневые Джинсы Буткат Из Сырого Денима', sku: 'SKU0001-3', price: 9590, status: 'preorder', sizes: ['XS','S','M','L','XL','XXL'],
+        images: [
+          'https://static.tildacdn.com/stor6439-3765-4364-a265-613735613432/600429269a3fe50c3826bc0248692706.jpg',
+          'https://static.tildacdn.com/stor6164-3433-4338-a564-333163653261/1239218161d30846eed1d7f26b7400f3.jpg'
+        ],
+        description: 'Буткат из сырого коричневого денима 12.5 oz. Плотный необработанный хлопок, фурнитура YKK, брендированные пуговицы.' },
+      { id: 3, category: 'jeans', name: 'Индиго Джинсы Морской Клёш Из Сырого Денима', sku: 'SKU0001-3', price: 9990, status: 'in', sizes: ['XS','S','M','L','XL','XXL'],
+        images: [
+          'https://static.tildacdn.com/stor3463-6136-4565-a637-643465376439/f59dd3554958b1fc3dcadc38fc6c807d.jpg',
+          'https://static.tildacdn.com/stor6534-3531-4465-b163-656631326562/ec165669a6bd06adbe40b67d9d7a9f52.jpg'
+        ],
+        description: 'Морской клёш из сырого индиго-денима. Силуэт XIX–XX в., запасная пуговица, фирменный жакрон.' },
+      { id: 4, category: 'jeans', name: 'Коричневые Джинсы Морской Клёш Из Сырого Денима', sku: 'SKU0001-3', price: 9990, status: 'in', sizes: ['XS','S','M','L','XL','XXL'],
+        images: [
+          'https://static.tildacdn.com/stor3435-3563-4930-b332-643863636566/e49d5240c2e4d47e943089b6feb6550a.jpg',
+          'https://static.tildacdn.com/stor3738-3532-4232-b835-343830633230/3e9fa01a3104b909372a727f0a468f75.jpg'
+        ],
+        description: 'Морской клёш из сырого коричневого денима. Плотная посадка, фурнитура YKK, запасная пуговица.' },
+      { id: 5, category: 'jeans', name: 'Коричневые Бэгги Джинсы Из Сырого Денима', sku: 'SKU0001-8', price: 8990, status: 'in', sizes: ['XS','S','M','L','XL','XXL'],
+        images: [
+          'https://static.tildacdn.com/stor3661-3262-4031-a437-306436636634/624e6322a00dcd04311631c64ef6d4f3.jpg',
+          'https://static.tildacdn.com/stor6137-3162-4731-b865-636238633237/80c0ffa33a1aece8d675d68804c23bb3.jpg'
+        ],
+        description: 'Широкие бэгги из сырого коричневого денима. Свободный крой, необработанный хлопок, удобная посадка.' },
+      { id: 6, category: 'jeans', name: 'Индиго Бэгги Джинсы Из Сырого Денима', sku: 'SKU0001-3', price: 8990, status: 'soldout', sizes: ['XS','S','M','L','XL','XXL'],
+        images: [
+          'https://static.tildacdn.com/stor6337-3631-4433-b863-303537646235/1e987f366814fce80599cfa361c31135.jpg',
+          'http://static.tildacdn.com/stor3663-3164-4231-b537-313162633432/2842cc8e0ee8b85103551f7d1b00eb3f.jpg'
+        ],
+        description: 'Широкие бэгги из сырого индиго-денима. Свободный крой, необработанный хлопок.' },
+      { id: 7, category: 'jeans', name: 'Чёрные Бэгги Джинсы', sku: 'SKU0004', price: 6990, status: 'soldout', sizes: ['XS(44)','S(46)','M(48)','L(50)','XL(52)','XXL(54)'],
+        images: [
+          'https://static.tildacdn.com/stor6265-3839-4532-a334-626637376262/0900ecefc343218e79f3d501c6417c29.png',
+          'https://static.tildacdn.com/stor3765-3565-4935-b737-633038386266/114c624ddafe424941193189cd555d9e.jpg'
+        ],
+        description: 'Чёрные бэгги из плотного денима. Свободный крой, классическая посадка, брендированные пуговицы.' },
+      { id: 8, category: 'jeans', name: 'Чёрные Джинсы Морской Клёш', sku: 'SKU0004', price: 7990, status: 'soldout', sizes: ['XS(44)','S(46)','M(48)','L(50)','XL(52)','XXL(54)'],
+        images: [
+          'https://static.tildacdn.com/stor6461-6134-4339-a132-323365386434/4efc5d3626723846db434c51f6ec1ddd.png',
+          'https://static.tildacdn.com/stor6662-3964-4136-b966-383036363062/fecf0aa0c321b0bf4318887d61554b13.jpg'
+        ],
+        description: 'Чёрный морской клёш из плотного денима. Силуэт XIX–XX в., запасная пуговица.' },
+      { id: 9, category: 'jeans', name: 'Голубые Бэгги Джинсы', sku: '', price: 6990, status: 'soldout', sizes: ['XS(44)','S(46)','M(48)','L(50)','XL(52)','XXL(54)'],
+        images: [
+          'https://static.tildacdn.com/stor3461-6166-4362-a434-363164633939/ded2501781bfb8e53f4fda8fa25243bd.jpg',
+          'https://static.tildacdn.com/stor3938-3832-4263-a537-383363663031/c672cb1cb05ad47c09a9bf6e62b287c3.jpg'
+        ],
+        description: 'Голубые бэгги из денима. Широкий крой, классическая посадка.' },
+      { id: 10, category: 'jeans', name: 'Голубые Джинсы Морской Клёш', sku: '', price: 7990, status: 'soldout', sizes: ['XS(44)','S(46)','M(48)','L(50)','XL(52)','XXL(54)'],
+        images: [
+          'https://static.tildacdn.com/stor6264-3038-4634-b139-303138353866/469c43ac854442c7b28ecf8eca453345.png',
+          'https://static.tildacdn.com/stor3665-3137-4064-b137-343137343637/76eb4677fbc83a66cb99db80dee34b53.jpg'
+        ],
+        description: 'Голубой морской клёш. Силуэт XIX–XX в., плотный деним.' },
+      { id: 11, category: 'jeans', name: 'Чёрные Джинсы Буткат', sku: '', price: 7290, status: 'soldout', sizes: ['XS(44)','S(46)','M(48)','L(50)','XL(52)'],
+        images: [
+          'https://static.tildacdn.com/stor6133-3632-4564-b730-396464356635/34bf77c25c7edacfced0e42fc8032114.png',
+          'https://static.tildacdn.com/stor3733-6235-4331-b636-353334626566/688c52dfc018529a7c667bdb30d729ab.jpg'
+        ],
+        description: 'Чёрный буткат из плотного денима. Классический крой.' },
+      { id: 12, category: 'jeans', name: 'Джинсы Буткат Из Сырого Денима', sku: '', price: 7290, status: 'soldout', sizes: ['XS(44)','S(46)','M(48)','L(50)','XL(52)'],
+        images: [
+          'https://static.tildacdn.com/stor3430-6630-4161-a462-313861663936/e21e8b1aaa9add39e24534358052bc11.jpg',
+          'https://static.tildacdn.com/stor3761-3862-4263-b136-646439646630/e29bec24b657b16ff107d328b329f207.jpg'
+        ],
+        description: 'Буткат из сырого денима. Необработанный хлопок, фурнитура YKK.' },
+      { id: 13, category: 'jeans', name: 'Синие Бэгги Джинсы', sku: 'SKU0003', price: 6990, status: 'soldout', sizes: ['XS(44)','S(46)','M(48)','L(50)','XL(52)'],
+        images: [
+          'https://static.tildacdn.com/stor3633-6263-4663-a135-333265373636/60f1fc6c4d616c37437894d4ff465cdb.png',
+          'https://static.tildacdn.com/stor6262-3336-4338-b938-376534333361/a6c2ad2e495a6e188e9b6644a8740942.jpg'
+        ],
+        description: 'Синие бэгги из денима. Свободный крой.' },
+      { id: 14, category: 'jeans', name: 'Светло-Серые Бэгги Джинсы', sku: 'SKU0001-3', price: 6990, status: 'soldout', sizes: ['XS(44)','S(46)','M(48)','L(50)','XL(52)'],
+        images: [
+          'https://static.tildacdn.com/stor6138-6237-4037-b865-323166613261/c78fda916d27630915c970baab662549.png',
+          'https://static.tildacdn.com/stor3035-3539-4331-b737-373036336362/b4e760bd3103f03329f214f131b954b7.jpg'
+        ],
+        description: 'Светло-серые бэгги из денима. Свободный крой.' },
+
+      { id: 15, category: 'shorts', name: 'Шорты Из Сырого Денима', sku: '', price: 4290, status: 'in', sizes: ['XS(44)','S(46)','M(48)','L(50)','XL(52)','XXL(54)'],
+        images: [
+          'https://static.tildacdn.com/stor3637-6162-4333-b539-306266363763/74be99ca869ff90b8ca7e084fa26392b.jpg',
+          'https://static.tildacdn.com/stor6131-3331-4962-b566-626431633938/58da77e5678104a9f196463d44e4ae07.jpg'
+        ],
+        description: 'Широкие шорты из сырого денима. Свободный крой, необработанный хлопок, фирменный жакрон.' },
+      { id: 16, category: 'shorts', name: 'Чёрные Джинсовые Шорты', sku: '', price: 4290, status: 'in', sizes: ['XS(44)','S(46)','M(48)','L(50)','XL(52)','XXL(54)'],
+        images: [
+          'https://static.tildacdn.com/stor3936-6362-4336-b461-616637363139/e743acfbd955f071878f6242ddf2a7d8.jpg',
+          'https://static.tildacdn.com/stor6339-6365-4663-b934-356263646365/24023ea42d44f09f5ca21432717d55e4.jpg'
+        ],
+        description: 'Чёрные джинсовые шорты. Плотный деним, свободный крой.' },
+
+      { id: 17, category: 'outerwear', name: 'Индиго Джинсовка Из Сырого Денима', sku: '', price: 12990, status: 'preorder', sizes: ['S(46)','M(48)','L(50)'],
+        images: [
+          'https://static.tildacdn.com/stor6535-3966-4239-a661-303462363133/5810366d10f392f2a87144c3348ecc4d.jpg',
+          'https://static.tildacdn.com/stor3639-6231-4237-b861-623732623537/0f6a971a8f38ed8f937fc10ae9088c66.jpg'
+        ],
+        description: 'Джинсовка из сырого индиго-денима 12.5 oz. Японская фурнитура YKK, брендированные пуговицы +1 запасная.' },
+      { id: 18, category: 'outerwear', name: 'Коричневая Джинсовка Из Сырого Денима', sku: '', price: 12990, status: 'preorder', sizes: ['S(46)','M(48)','L(50)'],
+        images: [
+          'https://static.tildacdn.com/stor6430-3637-4236-b038-396362636138/a35244e097befa3c0751fba70875c46e.jpg',
+          'https://static.tildacdn.com/stor3862-3463-4061-b137-626532666430/c574ddc7b69e56c98bc9db2f7d433f5d.jpg'
+        ],
+        description: 'Джинсовка из сырого коричневого денима. Фурнитура YKK, брендированные пуговицы.' },
+      { id: 19, category: 'outerwear', name: 'Серая Джинсовая Рубашка на Молнии', sku: '', price: 7290, status: 'in', sizes: ['S (165-175)','M (175-181)','L (181-187)','XL (187-193)'],
+        images: [
+          'https://static.tildacdn.com/stor3633-3362-4266-b564-666534306564/ef7a4e16851fb797a7d1f496294a612d.jpg',
+          'https://static.tildacdn.com/stor3665-6338-4564-b633-313436396438/f4d9c0ed205615f8fd66e42b0b94682a.jpg'
+        ],
+        description: 'Серая джинсовая рубашка на молнии. Плотный деним, ростовка от 165 до 193 см, молния YKK.' },
+      { id: 20, category: 'outerwear', name: 'Черная Джинсовая Рубашка', sku: '', price: 6390, status: 'in', sizes: ['S (до 176)','M (176-183)','L (183-190)'],
+        images: [
+          'https://static.tildacdn.com/stor6634-3566-4932-b734-323132393930/8f9b2628edae21ea02165e4ef2f03296.png',
+          'https://static.tildacdn.com/stor6661-3563-4939-a131-626363626162/10d8f1386d6de3e4340b89e4ddd0c78f.jpg'
+        ],
+        description: 'Чёрная джинсовая рубашка. Базовый крой, 100% хлопок.' },
+      { id: 21, category: 'outerwear', name: 'Серая Джинсовая Рубашка', sku: '', price: 6390, status: 'in', sizes: ['S (до 176)','M (176-183)','L (183-190)'],
+        images: [
+          'https://static.tildacdn.com/stor3561-3536-4235-b961-326436303434/c28984072af197306109c5d46766e40e.png',
+          'https://static.tildacdn.com/stor3233-3836-4663-a362-383936663561/f1528e9df8a6da6d7127191de1737c90.jpg'
+        ],
+        description: 'Серая джинсовая рубашка. Базовый крой, 100% хлопок.' },
+      { id: 22, category: 'outerwear', name: 'Чёрная Джинсовая Рубашка на Молнии', sku: '', price: 7290, status: 'soldout', sizes: ['S (165-175)','M (175-181)','L (181-187)','XL (187-193)'],
+        images: [
+          'https://static.tildacdn.com/stor3836-6466-4132-b130-303166616135/19ae900206d33f215ff47e27fb1579ec.jpg',
+          'https://static.tildacdn.com/stor3336-3633-4330-b431-376636633562/63b8b6e750df42a2f279629a2da550f7.jpg'
+        ],
+        description: 'Чёрная джинсовая рубашка на молнии. Плотный деним, ростовка от 165 до 193 см.' },
+      { id: 23, category: 'outerwear', name: 'Джинсовая Куртка-Бомбер', sku: '', price: 12890, status: 'soldout', sizes: ['S (160-169)','M (170-179)','L (180-189)'],
+        images: [
+          'https://static.tildacdn.com/stor6539-6437-4132-a337-333831623464/ed89dae1c56b124988221be38b7d78d4.png',
+          'https://static.tildacdn.com/stor6161-6134-4466-b939-343761306135/8d3306175168fddaa84227348b13373e.jpg'
+        ],
+        description: 'Джинсовая куртка-бомбер. Плотный деним, классический крой бомбера.' },
+
+      { id: 24, category: 'knitwear', name: 'Белый Приталенный Лонгслив с Воротом на Пуговицах', sku: '', price: 4690, status: 'preorder', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor6364-3834-4533-b861-393764343431/0eb5d49b32e16f2ab77a2f39feb8611a.jpg',
+          'https://static.tildacdn.com/stor3230-6430-4930-b463-663630343435/8a6a70b741ee03a01a1107c84803864a.jpg'
+        ],
+        description: 'Белый приталенный лонгслив с воротом на пуговицах. Плотный трикотаж, приталенный крой.' },
+      { id: 25, category: 'knitwear', name: 'Серый Приталенный Лонгслив с Воротом на Пуговицах', sku: '', price: 4690, status: 'soldout', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor6238-6361-4865-b430-323634306364/0d73bffee13b7559fab35ee13d2c71ff.jpg',
+          'https://static.tildacdn.com/stor6632-3338-4531-a437-643561336538/74b2010233660a4aae98866f87024837.jpg'
+        ],
+        description: 'Серый приталенный лонгслив с воротом на пуговицах.' },
+      { id: 26, category: 'knitwear', name: 'Тёмно-Синий Приталенный Лонгслив с Воротом на Пуговицах', sku: '', price: 4690, status: 'soldout', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor3531-6433-4962-a134-616264373734/ff58d41b9f71fd14e0a45981287d6520.jpg',
+          'https://static.tildacdn.com/stor6230-6165-4266-b034-663533306234/0e9713eee7d30bf63de5a634ac97e479.jpg'
+        ],
+        description: 'Тёмно-синий приталенный лонгслив с воротом на пуговицах.' },
+      { id: 27, category: 'knitwear', name: 'Чёрный Приталенный Лонгслив с Воротом на Пуговицах', sku: '', price: 4690, status: 'soldout', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor3833-6465-4534-b831-366665653262/f26e83be4ea0e8cf058e28057b60a8cf.jpg',
+          'https://static.tildacdn.com/stor3030-6336-4233-b036-343334656466/1be58e56fa416c771c0cf63330503243.jpg'
+        ],
+        description: 'Чёрный приталенный лонгслив с воротом на пуговицах.' },
+      { id: 28, category: 'knitwear', name: 'Белая Приталенная Майка с Воротом на Пуговицах', sku: '', price: 3990, status: 'preorder', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor3730-6235-4731-b964-663364656461/cd9795ec5f44e0d3b17e9eb9f5e2ea8f.jpg',
+          'https://static.tildacdn.com/stor6239-6432-4834-a331-383136306337/a8fafcdfa58f44aed18fba9d081ec892.jpg'
+        ],
+        description: 'Белая приталенная майка с воротом на пуговицах.' },
+      { id: 29, category: 'knitwear', name: 'Серая Приталенная Майка с Воротом на Пуговицах', sku: '', price: 3990, status: 'preorder', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor6131-3139-4433-a637-366363616639/25e80d0519747d7361e223a3710a75f1.jpg',
+          'https://static.tildacdn.com/stor3466-3232-4464-b363-366162623162/7212580b5a2ac1c41b56e84da0280714.jpg'
+        ],
+        description: 'Серая приталенная майка с воротом на пуговицах.' },
+      { id: 30, category: 'knitwear', name: 'Чёрная Приталенная Майка с Воротом на Пуговицах', sku: '', price: 3990, status: 'preorder', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor6161-3436-4132-b966-616466303530/271a247411378ba0938ae2d97170657b.jpg',
+          'https://static.tildacdn.com/stor3133-3836-4365-b666-653234366339/e6c8a726e969a15d0fce61eccd4e8eba.jpg'
+        ],
+        description: 'Чёрная приталенная майка с воротом на пуговицах.' },
+      { id: 31, category: 'knitwear', name: 'Синяя Приталенная Майка с Воротом на Пуговицах', sku: '', price: 3990, status: 'preorder', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor3536-3932-4465-a265-376135663239/8de1ddb63b40198b7a0d241d3ed9a143.jpg',
+          'https://static.tildacdn.com/stor3065-3235-4436-a366-643566383238/573a807a4e228cc7f8e43f85e408de26.jpg'
+        ],
+        description: 'Синяя приталенная майка с воротом на пуговицах.' },
+      { id: 32, category: 'knitwear', name: 'Белая Приталенная Футболка с Пуговицами на Вороте', sku: '', price: 3990, status: 'preorder', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor6363-3335-4361-b532-623132653066/2ff86271a440765ad9dea251ea47021f.jpg',
+          'https://static.tildacdn.com/stor3037-3739-4130-a439-363838333937/865ba7f404fe9426135d3a86c847298d.jpg'
+        ],
+        description: 'Белая приталенная футболка с пуговицами на вороте.' },
+      { id: 33, category: 'knitwear', name: 'Серая Приталенная Футболка с Пуговицами на Вороте', sku: '', price: 3990, status: 'preorder', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor6230-3866-4266-a134-376232353838/4f614754ebd02e92ae10a582c01ba8e8.jpg',
+          'https://static.tildacdn.com/stor3563-3266-4138-b061-613238323963/d88afc202c85c395349452e51e3320ab.jpg'
+        ],
+        description: 'Серая приталенная футболка с пуговицами на вороте.' },
+      { id: 34, category: 'knitwear', name: 'Тёмно-Синяя Приталенная Футболка с Пуговицами на Вороте', sku: '', price: 3990, status: 'soldout', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor3562-3964-4463-a537-393233666337/8e9bfc2872170641b71c3e9379cb454c.jpg',
+          'https://static.tildacdn.com/stor3862-3366-4735-a566-306131653865/c8ce7381ac073f35838f014ce2deea7e.jpg'
+        ],
+        description: 'Тёмно-синяя приталенная футболка с пуговицами на вороте.' },
+      { id: 35, category: 'knitwear', name: 'Чёрная Приталенная Футболка с Пуговицами на Вороте', sku: '', price: 3990, status: 'soldout', sizes: ['S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor6437-6239-4431-a130-646536366336/6090ce4c138ad736d2f856b9e2077c35.jpg',
+          'https://static.tildacdn.com/stor6637-3738-4430-b862-386437303761/a44ecf21f37c326cccb8be60a2a225aa.jpg'
+        ],
+        description: 'Чёрная приталенная футболка с пуговицами на вороте.' },
+      { id: 36, category: 'knitwear', name: 'Чёрная Базовая Футболка Кроп', sku: '', price: 3290, status: 'in', sizes: ['XS','S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor3432-3833-4364-b037-393135646433/31681b657856b22cb1d7247c5b109b02.jpg'
+        ],
+        description: 'Чёрная базовая футболка кроп. Укороченный крой, 100% хлопок.' },
+      { id: 37, category: 'knitwear', name: 'Белая Базовая Футболка Кроп', sku: '', price: 3290, status: 'in', sizes: ['XS','S','M','L','XL'],
+        images: [
+          'https://static.tildacdn.com/stor6363-3939-4665-a535-633134336331/0e531b0e24d2c17f4f21139b172027b3.png'
+        ],
+        description: 'Белая базовая футболка кроп. Укороченный крой, 100% хлопок.' },
+
+      { id: 38, category: 'shoes', name: 'Индиго Кеды Пастиш из Сырого Денима', sku: 'SKU0004', price: 17790, status: 'preorder', sizes: ['35 (23,5 см)','36 (24 см)','37 (24,5 см)','38 (25 см)','39 (26 см)','40 (26,5 см)','41 (27,5 см)','42 (28 см)','43 (28,5 см)','44 (29,5 см)','45 (30 см)','46 (30,5 см)'],
+        images: [
+          'https://static.tildacdn.com/stor3237-3761-4138-b131-353737633735/1da8bb4d808777f1b80d98f166b8183f.jpg'
+        ],
+        description: 'Кеды Пастиш из сырого индиго-денима. Необработанный хлопок, резиновая подошва, брендированные шнурки.' },
+      { id: 39, category: 'shoes', name: 'Коричневые Кеды Пастиш из Сырого Денима', sku: 'SKU0004', price: 17790, status: 'preorder', sizes: ['35 (23,5 см)','36 (24 см)','37 (24,5 см)','38 (25 см)','39 (26 см)','40 (26,5 см)','41 (27,5 см)','42 (28 см)','43 (28,5 см)','44 (29,5 см)','45 (30 см)','46 (30,5 см)'],
+        images: [
+          'https://static.tildacdn.com/stor3937-6266-4432-a566-333462323366/ea817a08c2d35f7550d4015b996d1984.jpg'
+        ],
+        description: 'Кеды Пастиш из сырого коричневого денима. Необработанный хлопок, резиновая подошва.' },
+
+      { id: 40, category: 'accessories', name: 'Чёрная Кожаная Сумка Для Огромного Количества Денег', sku: '', price: 29890, status: 'preorder', sizes: ['One Size'],
+        images: [
+          'https://static.tildacdn.com/stor3732-6461-4631-a438-313365303334/6081cdcb99c0360d873e45654d723b5b.jpg',
+          'https://static.tildacdn.com/stor3562-6466-4863-a662-316433336164/a4d7aa8151d68c561e566d04e051b7a5.jpg'
+        ],
+        description: 'Чёрная кожаная сумка для огромного количества денег. Натуральная кожа, металлическая фурнитура.' },
+      { id: 41, category: 'accessories', name: 'Красно-Коричневая Кожаная Сумка Для Огромного Количества Денег', sku: '', price: 29890, status: 'preorder', sizes: ['One Size'],
+        images: [
+          'https://static.tildacdn.com/stor6131-6261-4965-b733-343339666566/28c42c8e6895d9c6e3aae3d0688c0d46.jpg',
+          'https://static.tildacdn.com/stor6536-3431-4532-b030-346265616662/00e08d8b38e4fb78b06f936f15bdde42.jpg'
+        ],
+        description: 'Красно-коричневая кожаная сумка для огромного количества денег. Натуральная кожа.' },
+      { id: 42, category: 'accessories', name: 'Чёрная Кожаная Ушанка', sku: '', price: 14990, status: 'preorder', sizes: ['One Size'],
+        images: [
+          'https://static.tildacdn.com/stor6338-3133-4363-b031-616537666432/f0c4855daa5c466cad0df5d416f0e729.jpg',
+          'https://static.tildacdn.com/stor6161-6634-4836-a364-616439323531/ff64f6203e2b6df7fe55745ad07a1fcc.jpg'
+        ],
+        description: 'Чёрная кожаная ушанка. Натуральная кожа, утеплитель.' },
+      { id: 43, category: 'accessories', name: 'Красно-Коричневая Кожаная Ушанка', sku: '', price: 14990, status: 'preorder', sizes: ['One Size'],
+        images: [
+          'https://static.tildacdn.com/stor3762-6438-4265-b166-633263623136/f04c28b1608350ea59043bb1db90ee04.jpg',
+          'https://static.tildacdn.com/stor6239-6364-4665-a164-656633306663/a2c1b648d9ec3337e8ede73507be1221.jpg'
+        ],
+        description: 'Красно-коричневая кожаная ушанка. Натуральная кожа, утеплитель.' },
+      { id: 44, category: 'accessories', name: 'Индиго Ушанка Из Сырого Денима', sku: '', price: 8990, status: 'preorder', sizes: ['One Size'],
+        images: [
+          'https://static.tildacdn.com/stor3664-3163-4365-b731-313731626137/5f7c9202707338e32844a7df3bef1825.jpg',
+          'https://static.tildacdn.com/stor6630-3833-4338-b332-633562363536/a587832dc8c5588239dd0f5d7abfec5e.jpg'
+        ],
+        description: 'Ушанка из сырого индиго-денима. Необработанный хлопок, утеплитель.' },
+      { id: 45, category: 'accessories', name: 'Коричневая Ушанка Из Сырого Денима', sku: '', price: 8990, status: 'preorder', sizes: ['One Size'],
+        images: [
+          'https://static.tildacdn.com/stor6338-3633-4438-b061-343766313133/3ad41ae7d007a2cf74f84a187315b34e.jpg',
+          'https://static.tildacdn.com/stor3136-3731-4632-b834-633632356333/ed28590af8fd65c1f448898c7021d9e6.jpg'
+        ],
+        description: 'Ушанка из сырого коричневого денима. Необработанный хлопок, утеплитель.' },
+      { id: 46, category: 'accessories', name: 'Чёрный кожаный ремень с металлическим наконечником', sku: '', price: 7990, status: 'preorder', sizes: ['One Size'],
+        images: [
+          'https://static.tildacdn.com/stor3461-3834-4264-b239-653362313935/d675a014d901f8a7fc757e0363580d41.jpg',
+          'https://static.tildacdn.com/stor6363-3065-4338-b431-326234343835/921cecfd5153289886742833d6abd3b7.jpg'
+        ],
+        description: 'Чёрный кожаный ремень с металлическим наконечником. Натуральная кожа, регулируемая длина.' },
+      { id: 47, category: 'accessories', name: 'Коричневый кожаный ремень с металлическим наконечником', sku: '', price: 7990, status: 'preorder', sizes: ['One Size'],
+        images: [
+          'https://static.tildacdn.com/stor3266-3336-4562-a134-366537393537/33eb8818a1db033019dd5c78d4f569a3.jpg',
+          'https://static.tildacdn.com/stor6636-6166-4436-b135-663436306134/867a8a64a9018359b1f4718fc7b2898b.jpg'
+        ],
+        description: 'Коричневый кожаный ремень с металлическим наконечником. Натуральная кожа.' },
+      { id: 48, category: 'accessories', name: '3 Пары Носков', sku: '', price: 0, status: 'gift', sizes: ['35-40','40-45'],
+        images: [
+          'https://static.tildacdn.com/stor3032-3239-4539-b264-633939366162/51ad12f2a009ddd5ab6eab38b0b735d8.jpg'
+        ],
+        description: '3 пары носков. Бесплатно при заказе от 3 товаров. Хлопок, фирменный жакрон.' }
+    ];
+
+    /* ============================================================
+       SIZE GUIDE DATA
+       ============================================================ */
+    const SIZE_TABS = [
+      {
+        id: 'jeans',
+        label: 'Джинсы и Шорты',
+        head: ['Размер', 'Талия', 'Бёдра', 'Длина (джинсы)', 'Длина (шорты)'],
+        rows: [
+          ['XS (44)', '74–76', '98', '106', '58'],
+          ['S (46)', '78–80', '102', '108', '60'],
+          ['M (48)', '82–84', '106', '110', '62'],
+          ['L (50)', '86–88', '110', '112', '64'],
+          ['XL (52)', '90–92', '114', '114', '66'],
+          ['XXL (54)', '94–96', '118', '115', '68']
+        ]
+      },
+      {
+        id: 'outerwear',
+        label: 'Джинсовки и Рубашки',
+        head: ['Размер', 'Грудь', 'Длина по спине', 'Рукав'],
+        rows: [
+          ['S (46 / 165–175)', '58', '64', '61'],
+          ['M (48 / 175–181)', '61', '66', '63'],
+          ['L (50 / 181–187)', '64', '68', '65'],
+          ['XL (52 / 187–193)', '67', '70', '67']
+        ]
+      },
+      {
+        id: 'knitwear',
+        label: 'Трикотаж',
+        head: ['Размер', 'Грудь', 'Длина'],
+        rows: [
+          ['XS', '46', '58'],
+          ['S', '49', '61'],
+          ['M', '52', '64'],
+          ['L', '55', '67'],
+          ['XL', '58', '70']
+        ]
+      },
+      {
+        id: 'shoes',
+        label: 'Кеды Пастиш',
+        head: ['Размер', 'Стелька (см)'],
+        rows: [
+          ['35', '23,5'], ['36', '24'], ['37', '24,5'], ['38', '25'],
+          ['39', '26'], ['40', '26,5'], ['41', '27,5'], ['42', '28'],
+          ['43', '28,5'], ['44', '29,5'], ['45', '30'], ['46', '30,5']
+        ]
+      }
+    ];
+
+    /* ============================================================
+       UTILS
+       ============================================================ */
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+    const formatPrice = (value) => {
+      if (value === 0) return 'Бесплатно';
+      return value.toLocaleString('ru-RU') + ' ₽';
+    };
+
+    const debounce = (fn, delay) => {
+      let timer;
+      return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(null, args), delay);
+      };
+    };
+
+    const storage = {
+      get(key, fallback = null) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          /* silent */
+        }
+      }
+    };
+
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    const toast = (() => {
+      const el = $('#toast');
+      let timer;
+
+      return (message) => {
+        el.textContent = message;
+        el.classList.add('is-visible');
+        clearTimeout(timer);
+        timer = setTimeout(() => el.classList.remove('is-visible'), 2400);
+      };
+    })();
+
+    /* ============================================================
+       PARTICLE FIELD (canvas)
+       ============================================================ */
+    const particleField = (() => {
+      const canvas = $('#bg-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let particles = [];
+      let isMobile = window.innerWidth < 720;
+      let count = isMobile ? 400 : 1000;
+      let time = 0;
+
+      const pointer = { x: -9999, y: -9999, active: false };
+
+      const build = () => {
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const radius = 60 + Math.random() * 900;
+          const baseX = width / 2 + Math.cos(angle) * radius;
+          const baseY = height / 2 + Math.sin(angle) * radius;
+
+          particles.push({
+            baseX,
+            baseY,
+            x: baseX,
+            y: baseY,
+            vx: 0,
+            vy: 0,
+            z: 0.3 + Math.random() * 0.7,
+            size: 1.2 + Math.random() * 2.2,
+            depth: 0.2 + Math.random() * 0.8,
+            twinkle: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.5 + Math.random() * 1.5,
+            color: Math.random() > 0.72 ? '#A5C0FF' : '#FFFFFF'
+          });
+        }
+      };
+
+      const resize = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        isMobile = width < 720;
+        const target = isMobile ? 400 : 1000;
+
+        if (target !== count) {
+          count = target;
+          build();
+        }
+      };
+
+      const drawFlower = (x, y, size, alpha, color) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+
+        const petals = 5;
+        for (let i = 0; i < petals; i++) {
+          const angle = (i / petals) * Math.PI * 2 - Math.PI / 2;
+          const px = Math.cos(angle) * size;
+          const py = Math.sin(angle) * size;
+
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+
+          const midAngle = angle + Math.PI / petals;
+          const mx = Math.cos(midAngle) * size * 0.55;
+          const my = Math.sin(midAngle) * size * 0.55;
+          ctx.quadraticCurveTo(mx, my, px, py);
+        }
+
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, size * 0.25, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.fill();
+
+        ctx.restore();
+      };
+
+      const animate = () => {
+        time += 0.008;
+        ctx.clearRect(0, 0, width, height);
+
+        const gradient = ctx.createRadialGradient(
+          width / 2, height * 0.45, 0,
+          width / 2, height * 0.45, Math.max(width, height) * 0.9
+        );
+        gradient.addColorStop(0, 'rgba(20,22,32,0.4)');
+        gradient.addColorStop(1, 'rgba(5,5,7,0.95)');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, width, height);
+
+        const cx = width / 2;
+        const cy = height / 2;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          const waveX = Math.sin(time * 1.3 + p.z * 8) * 12 * p.depth;
+          const waveY = Math.cos(time * 1.1 + p.z * 6) * 10 * p.depth;
+
+          const dx = p.baseX + waveX - cx;
+          const dy = p.baseY + waveY - cy;
+          const perspective = 0.5 + p.z * 0.8;
+
+          const targetX = cx + dx * perspective;
+          const targetY = cy + dy * perspective;
+
+          if (pointer.active) {
+            const mdx = targetX - pointer.x;
+            const mdy = targetY - pointer.y;
+            const distance = Math.sqrt(mdx * mdx + mdy * mdy);
+            const radius = isMobile ? 110 : 160;
+
+            if (distance < radius) {
+              const force = (1 - distance / radius) * (isMobile ? 5 : 8);
+              const angle = Math.atan2(mdy, mdx);
+              p.vx += Math.cos(angle) * force;
+              p.vy += Math.sin(angle) * force - force * 0.4;
+            }
+          }
+
+          p.vx += (targetX - p.x) * 0.012;
+          p.vy += (targetY - p.y) * 0.012;
+          p.vx *= 0.92;
+          p.vy *= 0.92;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          p.twinkle += 0.02 * p.twinkleSpeed;
+          const alpha = Math.max(0.08, Math.min(1, 0.35 + Math.sin(p.twinkle) * 0.25));
+          const drawSize = p.size * (0.5 + perspective * 0.8);
+
+          drawFlower(p.x, p.y, drawSize, alpha, p.color);
+        }
+
+        requestAnimationFrame(animate);
+      };
+
+      const bindEvents = () => {
+        window.addEventListener('mousemove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+        }, { passive: true });
+
+        window.addEventListener('mouseleave', () => {
+          pointer.active = false;
+        });
+
+        window.addEventListener('touchstart', (e) => {
+          if (!e.touches.length) return;
+          pointer.x = e.touches[0].clientX;
+          pointer.y = e.touches[0].clientY;
+          pointer.active = true;
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+          if (!e.touches.length) return;
+          pointer.x = e.touches[0].clientX;
+          pointer.y = e.touches[0].clientY;
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+          pointer.active = false;
+        }, { passive: true });
+
+        window.addEventListener('resize', resize);
+      };
+
+      return {
+        init() {
+          resize();
+          build();
+          bindEvents();
+          animate();
+        }
+      };
+    })();
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    const header = (() => {
+      const el = $('#header');
+      const burger = $('#burger');
+      const nav = $('#nav');
+
+      const onScroll = () => {
+        el.classList.toggle('is-scrolled', window.scrollY > 40);
+      };
+
+      return {
+        init() {
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+
+          burger.addEventListener('click', () => {
+            el.classList.toggle('is-menu-open');
+          });
+
+          $$('a', nav).forEach((link) => {
+            link.addEventListener('click', () => el.classList.remove('is-menu-open'));
+          });
+        }
+      };
+    })();
+
+    /* ============================================================
+       SCROLL BUTTON
+       ============================================================ */
+    const scrollButton = (() => {
+      const button = $('#scrollBtn');
+
+      return {
+        init() {
+          button.addEventListener('click', () => {
+            $('#catalog').scrollIntoView({ behavior: 'smooth' });
+          });
+        }
+      };
+    })();
+
+    /* ============================================================
+       CATALOG
+       ============================================================ */
+    const catalog = (() => {
+      const state = {
+        category: 'all',
+        photoMode: 'onBody',
+        hideSoldout: false
+      };
+
+      const grid = $('#catalogGrid');
+      const controls = $('#catControls');
+
+      const isAvailable = (product) =>
+        ['in', 'preorder', 'gift'].includes(product.status);
+
+      const getPhoto = (product, mode) =>
+        mode === 'onFloor' && product.images[1]
+          ? product.images[1]
+          : product.images[0] || '';
+
+      const statusBadge = (status) => {
+        if (status === 'preorder') return '<span class="badge badge--preorder">Предзаказ</span>';
+        if (status === 'soldout') return '<span class="badge badge--soldout">Распродано</span>';
+        if (status === 'gift') return '<span class="badge badge--free">Бесплатно от 3 товаров</span>';
+        return '';
+      };
+
+      const renderCard = (product) => {
+        const available = isAvailable(product);
+        const card = document.createElement('article');
+
+        card.className = 'product-card';
+        card.dataset.productId = String(product.id);
+        card.innerHTML = `
+          <div class="product-card__photo">
+            ${statusBadge(product.status)}
+            <img src="${getPhoto(product, state.photoMode)}"
+                 alt="${product.name}"
+                 loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">${product.name}</h3>
+            ${product.sku ? `<div class="product-card__sku">Арт: ${product.sku}</div>` : ''}
+            <div class="product-card__price">${formatPrice(product.price)}</div>
+            <div class="product-card__sizes">${product.sizes.join(' · ')}</div>
+            <button class="product-card__cta${available ? '' : ' product-card__cta--soldout'}"
+                    type="button"
+                    data-product-id="${product.id}">
+              ${available ? 'Выбрать размер' : 'Узнать о рестоке'}
+            </button>
+          </div>
+        `;
+
+        card.querySelector('[data-product-id]').addEventListener('click', () => {
+          const product = PRODUCTS.find((p) => p.id === card.dataset.productId * 1);
+          if (product) productModal.open(product);
+        });
+
+        return card;
+      };
+
+      const render = () => {
+        const items = PRODUCTS.filter((product) => {
+          if (state.category !== 'all' && product.category !== state.category) return false;
+          if (state.hideSoldout && product.status === 'soldout') return false;
+          return true;
+        });
+
+        grid.innerHTML = '';
+
+        if (!items.length) {
+          grid.innerHTML = '<div class="catalog__empty">В этой категории пока нет товаров. Попробуй другой фильтр.</div>';
+          return;
+        }
+
+        items.forEach((product) => grid.appendChild(renderCard(product)));
+      };
+
+      const syncPhotoMode = (mode) => {
+        state.photoMode = mode;
+        $$('[data-photo-mode]').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.photoMode === mode);
+        });
+      };
+
+      const updatePhotos = () => {
+        $$('.product-card', grid).forEach((card) => {
+          const product = PRODUCTS.find((p) => p.id === Number(card.dataset.productId));
+          const img = card.querySelector('img');
+          if (!product || !img) return;
+
+          const nextSrc = getPhoto(product, state.photoMode);
+          if (img.src === nextSrc) return;
+
+          img.style.opacity = '0';
+          setTimeout(() => {
+            img.src = nextSrc;
+            img.onload = () => { img.style.opacity = '1'; };
+            setTimeout(() => { img.style.opacity = '1'; }, 250);
+          }, 180);
+        });
+      };
+
+      const bindControls = () => {
+        $$('[data-category]', controls).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            $$('[data-category]', controls).forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            state.category = btn.dataset.category;
+            render();
+          });
+        });
+
+        $$('[data-photo-mode]', controls).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.photoMode === btn.dataset.photoMode) return;
+            syncPhotoMode(btn.dataset.photoMode);
+            updatePhotos();
+          });
+        });
+
+        $('#hideSoldout').addEventListener('change', (e) => {
+          state.hideSoldout = e.target.checked;
+          render();
+        });
+      };
+
+      return {
+        init() {
+          bindControls();
+          render();
+        }
+      };
+    })();
+
+    /* ============================================================
+       MODAL MANAGER
+       ============================================================ */
+    const modalManager = (() => {
+      const open = (overlay) => {
+        $$('.modal-overlay.is-open').forEach((m) => {
+          if (m !== overlay) m.classList.remove('is-open');
+        });
+        overlay.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const close = (overlay) => {
+        overlay.classList.remove('is-open');
+        setTimeout(() => {
+          if (!$('.modal-overlay.is-open')) {
+            document.body.style.overflow = '';
+          }
+        }, 50);
+      };
+
+      return {
+        init() {
+          $$('[data-action="close-modal"]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const overlay = btn.closest('.modal-overlay');
+              if (overlay) close(overlay);
+            });
+          });
+
+          $$('.modal-overlay').forEach((overlay) => {
+            overlay.addEventListener('click', (e) => {
+              if (e.target !== overlay) return;
+              close(overlay);
+
+              if (overlay.id === 'cartModal') {
+                setTimeout(() => {
+                  const content = $('#cartContent');
+                  const success = $('#cartSuccess');
+                  if (content) content.hidden = false;
+                  if (success) success.hidden = true;
+                }, 300);
+              }
+            });
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+
+            $$('.modal-overlay.is-open').forEach((overlay) => {
+              close(overlay);
+
+              if (overlay.id === 'cartModal') {
+                setTimeout(() => {
+                  const content = $('#cartContent');
+                  const success = $('#cartSuccess');
+                  if (content) content.hidden = false;
+                  if (success) success.hidden = true;
+                }, 300);
+              }
+            });
+          });
+        },
+        open,
+        close
+      };
+    })();
+
+    /* ============================================================
+       PRODUCT MODAL + GALLERY
+       ============================================================ */
+    const productModal = (() => {
+      const overlay = $('#productModal');
+      const gallery = {
+        root: $('#gallery'),
+        slider: $('#gallerySlider'),
+        prev: $('#galleryPrev'),
+        next: $('#galleryNext'),
+        counter: $('#galleryCounter'),
+        dots: $('#galleryDots'),
+        thumbs: $('#galleryThumbs')
+      };
+
+      const ui = {
+        tag: $('#pmTag'),
+        title: $('#pmTitle'),
+        price: $('#pmPrice'),
+        desc: $('#pmDesc'),
+        sizes: $('#pmSizes'),
+        add: $('#pmAdd'),
+        restock: $('#pmRestock')
+      };
+
+      let currentProduct = null;
+      let selectedSize = null;
+      let slideIndex = 0;
+      let slidesCount = 0;
+      let images = [];
+
+      const updateSlider = () => {
+        gallery.slider.style.transform = `translateX(-${slideIndex * 100}%)`;
+
+        $$('.gallery__dot', gallery.dots).forEach((dot, i) => {
+          dot.classList.toggle('is-active', i === slideIndex);
+        });
+
+        $$('.gallery__thumb', gallery.thumbs).forEach((thumb, i) => {
+          thumb.classList.toggle('is-active', i === slideIndex);
+        });
+
+        const activeThumb = $('.gallery__thumb.is-active', gallery.thumbs);
+        if (activeThumb) {
+          const parentRect = gallery.thumbs.getBoundingClientRect();
+          const thumbRect = activeThumb.getBoundingClientRect();
+          if (thumbRect.left < parentRect.left || thumbRect.right > parentRect.right) {
+            activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        }
+
+        if (gallery.counter) {
+          gallery.counter.textContent = `${slideIndex + 1} / ${slidesCount}`;
+        }
+      };
+
+      const goTo = (index) => {
+        if (!slidesCount) return;
+        if (index < 0) index = slidesCount - 1;
+        if (index >= slidesCount) index = 0;
+        slideIndex = index;
+        updateSlider();
+      };
+
+      const renderGallery = (productImages) => {
+        images = Array.isArray(productImages) && productImages.length
+          ? productImages
+          : [''];
+
+        slideIndex = 0;
+        slidesCount = images.length;
+
+        gallery.slider.innerHTML = images
+          .map((src, i) => `
+            <div class="gallery__slide">
+              <img src="${src}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}" draggable="false" />
+            </div>
+          `)
+          .join('');
+
+        gallery.dots.innerHTML = images
+          .map((_, i) => `
+            <button class="gallery__dot${i === 0 ? ' is-active' : ''}"
+                    type="button"
+                    data-slide="${i}"
+                    aria-label="Фото ${i + 1}"></button>
+          `)
+          .join('');
+
+        gallery.thumbs.innerHTML = images
+          .map((src, i) => `
+            <button class="gallery__thumb${i === 0 ? ' is-active' : ''}"
+                    type="button"
+                    data-slide="${i}"
+                    aria-label="Фото ${i + 1}">
+              <img src="${src}" alt="" loading="lazy" draggable="false" />
+            </button>
+          `)
+          .join('');
+
+        const multi = slidesCount > 1;
+
+        gallery.prev.hidden = !multi;
+        gallery.next.hidden = !multi;
+        gallery.counter.hidden = !multi;
+        gallery.dots.hidden = !multi;
+        gallery.thumbs.hidden = !multi;
+
+        $$('[data-slide]', gallery.dots).forEach((btn) => {
+          btn.addEventListener('click', () => goTo(Number(btn.dataset.slide)));
+        });
+
+        $$('[data-slide]', gallery.thumbs).forEach((btn) => {
+          btn.addEventListener('click', () => goTo(Number(btn.dataset.slide)));
+        });
+
+        updateSlider();
+      };
+
+      const bindGalleryControls = () => {
+        gallery.prev.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goTo(slideIndex - 1);
+        });
+
+        gallery.next.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goTo(slideIndex + 1);
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (!overlay.classList.contains('is-open')) return;
+          if (e.key === 'ArrowLeft') goTo(slideIndex - 1);
+          if (e.key === 'ArrowRight') goTo(slideIndex + 1);
+        });
+      };
+
+      const bindSwipe = () => {
+        let startX = 0;
+        let startY = 0;
+        let deltaX = 0;
+        let startOffset = 0;
+        let swiping = false;
+        const THRESHOLD = 45;
+
+        gallery.root.addEventListener('touchstart', (e) => {
+          if (slidesCount <= 1 || e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          deltaX = 0;
+          swiping = false;
+          startOffset = -slideIndex * 100;
+          gallery.slider.style.transition = 'none';
+        }, { passive: true });
+
+        gallery.root.addEventListener('touchmove', (e) => {
+          if (slidesCount <= 1 || e.touches.length !== 1) return;
+
+          const x = e.touches[0].clientX;
+          const y = e.touches[0].clientY;
+          const dx = x - startX;
+          const dy = y - startY;
+
+          if (!swiping && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+            gallery.slider.style.transition = '';
+            return;
+          }
+
+          if (Math.abs(dx) <= Math.abs(dy)) return;
+
+          e.preventDefault();
+          swiping = true;
+          deltaX = dx;
+
+          const width = gallery.root.clientWidth || 1;
+          const dragPercent = (dx / width) * 100;
+          const position = startOffset + dragPercent;
+          const clamped = Math.max(-(slidesCount - 1) * 100 - 30, Math.min(30, position));
+          gallery.slider.style.transform = `translateX(${clamped}%)`;
+        }, { passive: false });
+
+        const finish = () => {
+          if (slidesCount <= 1) return;
+
+          gallery.slider.style.transition = '';
+          gallery.slider.style.transition = 'transform .35s cubic-bezier(.22,1,.36,1)';
+
+          if (swiping && Math.abs(deltaX) > THRESHOLD) {
+            goTo(deltaX < 0 ? slideIndex + 1 : slideIndex - 1);
+          } else {
+            updateSlider();
+          }
+
+          deltaX = 0;
+          swiping = false;
+        };
+
+        gallery.root.addEventListener('touchend', finish, { passive: true });
+        gallery.root.addEventListener('touchcancel', finish, { passive: true });
+      };
+
+      const bindSizeSelection = () => {
+        ui.sizes.addEventListener('click', (e) => {
+          const btn = e.target.closest('.size-btn');
+          if (!btn) return;
+
+          selectedSize = btn.textContent.trim();
+          $$('.size-btn', ui.sizes).forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          ui.add.disabled = false;
+        });
+      };
+
+      const renderSizes = (product) => {
+        ui.sizes.innerHTML = '';
+        product.sizes.forEach((size) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'size-btn';
+          btn.textContent = size;
+          ui.sizes.appendChild(btn);
+        });
+      };
+
+      const bindAddToCart = () => {
+        ui.add.addEventListener('click', () => {
+          if (!currentProduct || !selectedSize) return;
+
+          cart.add(currentProduct, selectedSize);
+          ui.add.textContent = '✓ Добавлено';
+
+          setTimeout(() => {
+            modalManager.close(overlay);
+            ui.add.textContent = 'Добавить в корзину';
+            ui.add.disabled = true;
+            selectedSize = null;
+          }, 550);
+        });
+      };
+
+      const open = (product) => {
+        currentProduct = product;
+        selectedSize = null;
+
+        renderGallery(product.images);
+
+        ui.tag.textContent = {
+          soldout: 'распродано',
+          preorder: 'предзаказ',
+          gift: 'подарок'
+        }[product.status] || 'в наличии';
+
+        ui.title.textContent = product.name;
+        ui.price.textContent = formatPrice(product.price);
+        ui.desc.textContent = product.description + (product.sku ? ` Артикул: ${product.sku}.` : '');
+
+        const available = ['in', 'preorder', 'gift'].includes(product.status);
+
+        if (!available) {
+          ui.add.hidden = true;
+          ui.sizes.hidden = true;
+          ui.restock.hidden = false;
+          ui.restock.innerHTML =
+            'Эта позиция распродана. Напиши в поддержку ' +
+            '<a href="https://t.me/cortisolsupport" target="_blank" rel="noopener" ' +
+            'style="color:#A5C0FF;font-weight:700;text-decoration:underline;">@cortisolsupport</a>, ' +
+            'чтобы узнать о рестоке.';
+        } else {
+          ui.add.hidden = false;
+          ui.sizes.hidden = false;
+          ui.restock.hidden = true;
+          renderSizes(product);
+          ui.add.disabled = true;
+          ui.add.textContent = 'Добавить в корзину';
+        }
+
+        modalManager.open(overlay);
+      };
+
+      return {
+        init() {
+          bindGalleryControls();
+          bindSwipe();
+          bindSizeSelection();
+          bindAddToCart();
+        },
+        open
+      };
+    })();
+
+    /* ============================================================
+       CART
+       ============================================================ */
+const cart = (() => {
+  const GIFT_MIN_PAID_ITEMS = 3;
+  const GIFT_MAX_QTY = 1;
+
+  const state = {
+    items: storage.get('cortisol_cart', []) || [],
+    discountPercent: 0,
+    promoApplied: false
+  };
+
+  const ui = {
+    overlay: $('#cartModal'),
+    content: $('#cartContent'),
+    success: $('#cartSuccess'),
+    items: $('#cartItems'),
+    empty: $('#cartEmpty'),
+    summary: $('#cartSummary'),
+    form: $('#cartFormWrap'),
+    subtotal: $('#cartSubtotal'),
+    discountLine: $('#cartDiscountLine'),
+    discount: $('#cartDiscount'),
+    total: $('#cartTotal'),
+    counter: $('#cartCountCta'),
+    promoInput: $('#promoInput'),
+    promoApply: $('#promoApply'),
+    promoMsg: $('#promoMsg'),
+    email: $('#emailInput'),
+    phone: $('#phoneInput'),
+    telegram: $('#tgInput'),
+    checkout: $('#checkoutBtn')
+  };
+
+  const persist = () => storage.set('cortisol_cart', state.items);
+  const count = () => state.items.reduce((sum, i) => sum + i.qty, 0);
+  const subtotal = () => state.items.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const total = () => Math.round(subtotal() * (1 - state.discountPercent / 100));
+
+  const countPaidItems = () =>
+    state.items
+      .filter((item) => item.price > 0)
+      .reduce((sum, item) => sum + item.qty, 0);
+
+  const isGiftItem = (item) => item.price === 0;
+  const hasGift = () => state.items.some(isGiftItem);
+
+  const syncGiftAvailability = () => {
+    if (!hasGift()) return false;
+
+    if (countPaidItems() < GIFT_MIN_PAID_ITEMS) {
+      state.items = state.items.filter((item) => !isGiftItem(item));
+      persist();
+      toast(`Подарок доступен от ${GIFT_MIN_PAID_ITEMS} товаров`);
+      return true;
+    }
+
+    return false;
+  };
+
+  const renderItem = (item, index) => {
+    const gift = isGiftItem(item);
+    const el = document.createElement('div');
+    el.className = 'cart__item';
+    el.innerHTML = `
+      <div class="cart__item-info">
+        <div class="cart__item-name">${item.name}</div>
+        <div class="cart__item-meta">Размер: ${item.size}${gift ? ' · подарок' : ''}</div>
+      </div>
+      <div class="cart__item-qty">
+        <button class="qty-btn" type="button" data-action="decrement" data-index="${index}">−</button>
+        <span class="cart__item-count">${item.qty}</span>
+        <button class="qty-btn" type="button" data-action="increment" data-index="${index}"
+                ${gift ? 'disabled title="Подарок выдаётся в одном экземпляре"' : ''}>+</button>
+      </div>
+      <div class="cart__item-price">${formatPrice(item.price * item.qty)}</div>
+      <button class="cart__item-remove" type="button" data-action="remove" data-index="${index}" aria-label="Удалить">✕</button>
+    `;
+
+    if (gift) {
+      const plusBtn = el.querySelector('[data-action="increment"]');
+      if (plusBtn) {
+        plusBtn.style.opacity = '0.35';
+        plusBtn.style.cursor = 'not-allowed';
+      }
+    }
+
+    return el;
+  };
+
+  const render = () => {
+    ui.items.innerHTML = '';
+
+    if (!state.items.length) {
+      ui.empty.hidden = false;
+      ui.summary.hidden = true;
+      ui.form.hidden = true;
+      ui.content.hidden = false;
+      ui.success.hidden = true;
+      ui.counter.textContent = '0';
+      return;
+    }
+
+    ui.empty.hidden = true;
+    ui.summary.hidden = false;
+    ui.form.hidden = false;
+    ui.content.hidden = false;
+    ui.success.hidden = true;
+
+    state.items.forEach((item, i) => ui.items.appendChild(renderItem(item, i)));
+
+    const sub = subtotal();
+    ui.subtotal.textContent = formatPrice(sub);
+
+    if (state.discountPercent > 0) {
+      ui.discountLine.hidden = false;
+      ui.discount.textContent = '−' + formatPrice(Math.round(sub * state.discountPercent / 100));
+    } else {
+      ui.discountLine.hidden = true;
+    }
+
+    ui.total.textContent = formatPrice(total());
+    ui.counter.textContent = String(count());
+  };
+
+  const updateQuantity = (index, delta) => {
+    const item = state.items[index];
+    if (!item) return;
+
+    /* Носки — только 1 экземпляр, кнопка "+" заблокирована */
+    if (isGiftItem(item) && delta > 0) return;
+
+    item.qty += delta;
+
+    if (item.qty <= 0) {
+      state.items.splice(index, 1);
+    }
+
+    persist();
+    syncGiftAvailability();
+    render();
+  };
+
+  const removeItem = (index) => {
+    state.items.splice(index, 1);
+    persist();
+    syncGiftAvailability();
+    render();
+  };
+
+  const add = (product, size) => {
+    const gift = product.status === 'gift' || product.price === 0;
+
+    if (gift && countPaidItems() < GIFT_MIN_PAID_ITEMS) {
+      toast(`Носки — подарок от ${GIFT_MIN_PAID_ITEMS} товаров в корзине`);
+      return false;
+    }
+
+    if (gift && hasGift()) {
+      toast('Подарок уже в корзине');
+      return false;
+    }
+
+    const existing = state.items.find(
+      (i) => i.productId === product.id && i.size === size
+    );
+
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      state.items.push({
+        productId: product.id,
+        name: product.name,
+        price: product.price,
+        size,
+        qty: 1
+      });
+    }
+
+    persist();
+    syncGiftAvailability();
+    render();
+    toast('Добавлено в корзину');
+    return true;
+  };
+
+  const bindEvents = () => {
+    ui.items.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn || btn.disabled) return;
+
+      const index = Number(btn.dataset.index);
+      const action = btn.dataset.action;
+
+      if (action === 'increment') updateQuantity(index, 1);
+      if (action === 'decrement') updateQuantity(index, -1);
+      if (action === 'remove') removeItem(index);
+    });
+
+    ui.promoApply.addEventListener('click', () => {
+      const code = ui.promoInput.value.trim().toUpperCase();
+
+      if (code in PROMO_CODES) {
+        if (state.promoApplied) {
+          ui.promoMsg.textContent = 'Промокод уже применён';
+          ui.promoMsg.className = 'cart__promo-msg is-ok';
+          return;
+        }
+
+        state.discountPercent = PROMO_CODES[code];
+        state.promoApplied = true;
+        ui.promoMsg.textContent = `Промокод применён: скидка ${state.discountPercent}%`;
+        ui.promoMsg.className = 'cart__promo-msg is-ok';
+        render();
+        return;
+      }
+
+      state.discountPercent = 0;
+      state.promoApplied = false;
+
+      ui.promoMsg.textContent = code ? 'Неверный промокод' : 'Введи промокод';
+      ui.promoMsg.className = 'cart__promo-msg is-error';
+      render();
+    });
+
+    ui.checkout.addEventListener('click', () => {
+      if (!state.items.length) return;
+
+      const email = ui.email.value.trim();
+      const phone = ui.phone.value.trim();
+
+      if (!email && !phone) {
+        toast('Заполни email или телефон');
+        return;
+      }
+
+      ui.checkout.disabled = true;
+      ui.checkout.textContent = 'Оформляем...';
+
+      setTimeout(() => {
+        state.items = [];
+        state.discountPercent = 0;
+        state.promoApplied = false;
+        persist();
+
+        ui.counter.textContent = '0';
+        ui.content.hidden = true;
+        ui.success.hidden = false;
+        ui.checkout.disabled = false;
+        ui.checkout.textContent = 'Оформить заказ';
+
+        ui.email.value = '';
+        ui.phone.value = '';
+        ui.telegram.value = '';
+        ui.promoInput.value = '';
+        ui.promoMsg.textContent = '';
+        ui.promoMsg.className = 'cart__promo-msg';
+      }, 1200);
+    });
+  };
+
+  return {
+    init() {
+      bindEvents();
+      render();
+    },
+    add,
+    countPaidItems,
+    open() {
+      render();
+      modalManager.open(ui.overlay);
+    }
+  };
+})();
+
+    /* ============================================================
+       SIZE GUIDE
+       ============================================================ */
+    const sizeGuide = (() => {
+      const overlay = $('#sizeModal');
+      const tabs = $('#sgTabs');
+      const table = $('#sgTable');
+
+      let activeTab = 'jeans';
+
+      const renderTabs = () => {
+        tabs.innerHTML = '';
+        SIZE_TABS.forEach((tab) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sg-tab' + (tab.id === activeTab ? ' is-active' : '');
+          btn.textContent = tab.label;
+          btn.addEventListener('click', () => {
+            activeTab = tab.id;
+            renderTabs();
+            renderTable();
+          });
+          tabs.appendChild(btn);
+        });
+      };
+
+      const renderTable = () => {
+        const tab = SIZE_TABS.find((t) => t.id === activeTab);
+        if (!tab) return;
+
+        const head = tab.head.map((h) => `<th>${h}</th>`).join('');
+        const body = tab.rows
+          .map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join('')}</tr>`)
+          .join('');
+
+        table.innerHTML = `
+          <table class="sg-table">
+            <thead><tr>${head}</tr></thead>
+            <tbody>${body}</tbody>
+          </table>
+        `;
+      };
+
+      return {
+        init() {
+          $$('[data-action="open-sizes"]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              renderTabs();
+              renderTable();
+              modalManager.open(overlay);
+            });
+          });
+        }
+      };
+    })();
+
+    /* ============================================================
+   SIZE CALCULATOR
+   ============================================================ */
+const sizeCalculator = (() => {
+  /* Таблица соответствия рост/вес → размер.
+     Порядок важен: проверяем от большего к меньшему. */
+  const MATRIX = [
+    { maxHeight: 194, maxWeight: 100, size: 'XL (52)',  minHeight: 187, minWeight: 90  },
+    { maxHeight: 188, maxWeight: 90,  size: 'L (50)',   minHeight: 181, minWeight: 80  },
+    { maxHeight: 182, maxWeight: 80,  size: 'M (48)',   minHeight: 175, minWeight: 70  },
+    { maxHeight: 176, maxWeight: 70,  size: 'S (46)',   minHeight: 165, minWeight: 60  },
+    { maxHeight: 170, maxWeight: 62,  size: 'XS (44)',  minHeight: 0,   minWeight: 0   }
+  ];
+
+  /* Расширенный список размеров по возрастанию — для шага «+1 размер» */
+  const SIZE_ORDER = ['XS (44)', 'S (46)', 'M (48)', 'L (50)', 'XL (52)', 'XXL (54)'];
+
+  const state = {
+    category: 'bottom',
+    fit: 'regular'
+  };
+
+  const ui = {
+    root: $('#sizeCalculator'),
+    category: $$('[data-calc="category"] button', $('#sizeCalculator')),
+    fit: $$('[data-calc="fit"] button', $('#sizeCalculator')),
+    height: $('[data-calc="height"]', $('#sizeCalculator')),
+    weight: $('[data-calc="weight"]', $('#sizeCalculator')),
+    submit: $('[data-calc="submit"]', $('#sizeCalculator')),
+    result: $('[data-calc="result"]', $('#sizeCalculator')),
+    resultValue: $('[data-calc="result-value"]', $('#sizeCalculator')),
+    resultHint: $('[data-calc="result-hint"]', $('#sizeCalculator')),
+    error: $('[data-calc="error"]', $('#sizeCalculator'))
+  };
+
+  const bindSegmented = (buttons, key) => {
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state[key] = btn.dataset.value;
+      });
+    });
+  };
+
+  /* Определяем базовый размер по росту и весу.
+     Логика: берём первую строку матрицы, в диапазон которой попадает И рост, И вес.
+     Если точного попадания нет — идём по «мягкому» правилу: сначала по весу,
+     затем по росту, чтобы не оставить пользователя без ответа. */
+  const resolveBaseSize = (height, weight) => {
+    /* точное попадание в диапазон */
+    const exact = MATRIX.find(
+      (row) =>
+        height >= row.minHeight && height <= row.maxHeight &&
+        weight >= row.minWeight && weight <= row.maxWeight
+    );
+    if (exact) return exact.size;
+
+    /* если рост/вес выше максимальных — XXL */
+    if (height > 194 || weight > 100) return 'XXL (54)';
+
+    /* иначе — по ближайшей строке: минимальная сумма отклонений */
+    let best = MATRIX[MATRIX.length - 1];
+    let bestScore = Infinity;
+
+    MATRIX.forEach((row) => {
+      const hCenter = (row.minHeight + row.maxHeight) / 2;
+      const wCenter = (row.minWeight + row.maxWeight) / 2;
+      const score = Math.abs(height - hCenter) + Math.abs(weight - wCenter) * 1.5;
+      if (score < bestScore) {
+        bestScore = score;
+        best = row;
+      }
+    });
+
+    return best.size;
+  };
+
+  /* +1 размер, если выбрана оверсайз-посадка. Выше XXL не поднимаемся. */
+  const applyFit = (baseSize, fit) => {
+    if (fit !== 'oversize') return baseSize;
+
+    const index = SIZE_ORDER.indexOf(baseSize);
+    if (index === -1) return baseSize;
+
+    const next = Math.min(index + 1, SIZE_ORDER.length - 1);
+    return SIZE_ORDER[next];
+  };
+
+  const validate = (height, weight) => {
+    if (!height || !weight) return 'Заполни рост и вес';
+    if (height < 140 || height > 210) return 'Рост должен быть от 140 до 210 см';
+    if (weight < 40 || weight > 150) return 'Вес должен быть от 40 до 150 кг';
+    return null;
+  };
+
+  const calculate = () => {
+    const height = Number(ui.height.value);
+    const weight = Number(ui.weight.value);
+
+    const error = validate(height, weight);
+
+    if (error) {
+      ui.result.hidden = true;
+      ui.error.hidden = false;
+      ui.error.textContent = error;
+      return;
+    }
+
+    ui.error.hidden = true;
+
+    const baseSize = resolveBaseSize(height, weight);
+    const finalSize = applyFit(baseSize, state.fit);
+
+    ui.resultValue.textContent = finalSize;
+
+    if (state.fit === 'oversize') {
+      ui.resultHint.textContent = `Базовый размер ${baseSize} увеличен на один для оверсайз-посадки.`;
+    } else if (finalSize !== baseSize) {
+      ui.resultHint.textContent = '';
+    } else {
+      ui.resultHint.textContent = '';
+    }
+
+    ui.result.hidden = false;
+  };
+
+  return {
+    init() {
+      if (!ui.root) return;
+
+      bindSegmented(ui.category, 'category');
+      bindSegmented(ui.fit, 'fit');
+
+      ui.submit.addEventListener('click', calculate);
+
+      /* Enter в любом из полей — тоже запускает расчёт */
+      [ui.height, ui.weight].forEach((input) => {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            calculate();
+          }
+        });
+      });
+    }
+  };
+})();
+
+    /* ============================================================
+       GLOBAL ACTIONS
+       ============================================================ */
+    const globalActions = (() => {
+      return {
+        init() {
+          $$('[data-action="open-cart"]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              $$('.modal-overlay.is-open').forEach((m) => m.classList.remove('is-open'));
+              cart.open();
+            });
+          });
+        }
+      };
+    })();
+
+    /* ============================================================
+       BOOTSTRAP
+       ============================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      particleField.init();
+      header.init();
+      scrollButton.init();
+      modalManager.init();
+      catalog.init();
+      productModal.init();
+      cart.init();
+      sizeGuide.init();
+      sizeCalculator.init();
+      globalActions.init();
+    });
+  </script>
+</body>
+</html>
